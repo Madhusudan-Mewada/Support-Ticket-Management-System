@@ -18,6 +18,8 @@ server/.env:
     PORT=5000
     CLIENT_URL=http://localhost:5173
 
+`CLIENT_URL` is the only browser origin allowed to call the API (no trailing slash). If it is not set, all origins are allowed.
+
 ## Frontend
     cd client
     npm install
@@ -27,6 +29,23 @@ server/.env:
 client/.env:
 
     VITE_API_URL=http://localhost:5000/api
+
+## Project Structure
+    server/src/
+      server.js        app setup and startup
+      config/          database connection
+      models/          ticket schema
+      routes/          API routes
+      controllers/     request handlers
+      data/            sample tickets
+      utils/           response and error helpers
+
+    client/src/
+      SupportDesk.jsx  main screen and state
+      components/      table, cards, modal, form, details
+      api/             API calls
+      constants.js     status and priority options
+      utils.js         date formatting
 
 ## API
 | Method | Endpoint | Description |
@@ -47,4 +66,12 @@ Response format:
       "data": { "result": [], "totalRecords": 0 }
     }
 
-The API code and ticket schema are in server/src/server.js.
+`result` is a list for "Get all tickets" and a single ticket for the other endpoints. On failure, `data` is `null`.
+
+| Status | Meaning |
+|---|---|
+| 200 | Success |
+| 201 | Ticket created |
+| 400 | Invalid input or ticket ID |
+| 404 | Ticket not found |
+| 500 | Server error |
