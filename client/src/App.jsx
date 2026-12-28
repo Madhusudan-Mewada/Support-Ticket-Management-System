@@ -1,11 +1,5 @@
-import Deshk from "./Desk";
+import SupportDesk from "./SupportDesk";
 
-function App(){
-  return(
-    <>
-    <Deshk/>
-    </>
-  )
+export default function App() {
+  return <SupportDesk />;
 }
-
-export default App;
